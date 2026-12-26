@@ -706,6 +706,7 @@ body.modal-open{
 </style>
 </head>
 <body>
+<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
 <div class="grain"></div>
 <div class="snow" id="snow"></div>
 
@@ -870,8 +871,26 @@ setInterval(()=>{
   },450);
 },2600);
 
+const bgMusic=document.getElementById('bg-music');
+function playMusicOnce(){
+  if(!bgMusic) return;
+  bgMusic.loop=true;
+  if(bgMusic.paused){
+    bgMusic.play().catch(()=>{});
+  }
+}
+
+window.addEventListener('DOMContentLoaded', playMusicOnce);
+document.addEventListener('pointerdown', playMusicOnce, {once:true});
+
+const startBtn=document.querySelector('.hero .btn');
+if(startBtn){
+  startBtn.addEventListener('click', playMusicOnce);
+}
+
 const modal=document.getElementById('secret');
 function openSecret(){
+  playMusicOnce();
   modal.classList.add('show');
   document.body.classList.add('modal-open');
 }
