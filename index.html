@@ -199,6 +199,12 @@ a{color:inherit}
   font-family:"Montserrat",Arial,sans-serif;
   font-weight:300;
 }
+.hero .eyebrow .num {
+  display: inline-block;
+  font-size: 1.22em;
+  line-height: 1;
+  transform: translateY(-0.04em);
+}
 .ornament{
   width:128px;
   height:128px;
@@ -720,7 +726,7 @@ body.modal-open{
     <circle cx="80" cy="80" r="5" fill="#7A282B"/>
    </svg>
   </div>
-  <div class="eyebrow">31 декабря 2026</div>
+  <div class="eyebrow"><span class="num">31</span> декабря <span class="num">2026</span></div>
   <h1>Для моей<span class="rotating-wrap"><em id="pet-name">Булочки</em></span></h1>
   <p>Есть люди, которые делают обычные дни особенными.<br>И ты для меня именно тот самый человек.</p>
   <button class="btn" onclick="document.querySelector('#begin').scrollIntoView({behavior:'smooth'})">Начать нашу историю</button>
